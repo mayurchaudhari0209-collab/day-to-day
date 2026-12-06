@@ -1,0 +1,72 @@
+[
+  {
+    "id": "1",
+    "title": "Morning workout — 30 min walk / stretch",
+    "category": "health",
+    "priority": "high",
+    "due": "2026-12-06",
+    "notes": "Start the day with energy",
+    "done": false,
+    "createdAt": "2026-12-06T11:48:07.970Z"
+  },
+  {
+    "id": "2",
+    "title": "Revise AWS EKS + ECR notes (30 min)",
+    "category": "learning",
+    "priority": "high",
+    "due": "2026-12-06",
+    "notes": "Kubernetes cluster on EKS, images in ECR",
+    "done": false,
+    "createdAt": "2026-12-06T11:48:07.970Z"
+  },
+  {
+    "id": "3",
+    "title": "Apply for 1 DevOps role / check Naukri + Itvedant mail",
+    "category": "work",
+    "priority": "high",
+    "due": "2026-12-06",
+    "notes": "Tailor resume to the role keywords",
+    "done": false,
+    "createdAt": "2026-12-06T11:48:07.970Z"
+  },
+  {
+    "id": "4",
+    "title": "Buy groceries — milk, vegetables, rice",
+    "category": "shopping",
+    "priority": "medium",
+    "due": "2026-12-06",
+    "notes": "",
+    "done": false,
+    "createdAt": "2026-12-06T11:48:07.970Z"
+  },
+  {
+    "id": "5",
+    "title": "Call home / family time in the evening",
+    "category": "family",
+    "priority": "medium",
+    "due": "2026-12-06",
+    "notes": "",
+    "done": false,
+    "createdAt": "2026-12-06T11:48:07.970Z"
+  },
+  {
+    "id": "6",
+    "title": "Drink 3 litres of water + sleep by 11 pm",
+    "category": "health",
+    "priority": "low",
+    "due": "2026-12-06",
+    "notes": "Small habits, big difference",
+    "done": false,
+    "createdAt": "2026-12-06T11:48:07.970Z"
+  },
+  {
+    "id": "7",
+    "title": "Push today’s learning to GitHub",
+    "category": "learning",
+    "priority": "medium",
+    "due": "2026-12-06",
+    "notes": "Commit + push, keep the streak alive",
+    "done": false,
+    "createdAt": "2026-12-06T11:48:07.970Z"
+  }
+]

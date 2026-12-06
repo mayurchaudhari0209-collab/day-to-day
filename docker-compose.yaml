@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    image: lifeflow-todo:latest
+    container_name: lifeflow-todo
+    ports:
+      - "8000:8000"
+    environment:
+      - NODE_ENV=production
+      - PORT=8000
+    volumes:
+      # Persist tasks on your laptop / EC2 host. On ECS Fargate, use EFS instead.
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

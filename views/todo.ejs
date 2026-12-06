@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeFlow — Your Day, Done Right</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="hero">
+  <div>
+    <h1>🌿 LifeFlow</h1>
+    <p>Your whole day in one place — work, home, health, learning &amp; everything in between.</p>
+  </div>
+  <div class="date-badge">📅 <%= today %></div>
+</header>
+
+<main>
+  <section class="stats">
+    <div class="stat"><strong><%= stats.total %></strong><span>Total tasks</span></div>
+    <div class="stat done"><strong><%= stats.done %></strong><span>Done ✓</span></div>
+    <div class="stat"><strong><%= stats.pending %></strong><span>Still to do</span></div>
+    <div class="stat today"><strong><%= stats.dueToday %></strong><span>Due today</span></div>
+    <div class="stat overdue"><strong><%= stats.overdue %></strong><span>Overdue</span></div>
+  </section>
+  <% const pct = stats.total ? Math.round(stats.done / stats.total * 100) : 0; %>
+  <div class="progress"><div style="width:<%= pct %>%"></div></div>
+  <p class="progress-label"><%= pct %>% of your day done — keep going!</p>
+
+  <form class="add-form" action="/todo/add/" method="post">
+    <h2>➕ Add something to your day</h2>
+    <input type="text" name="newtodo" placeholder="What should I do? e.g. Revise Docker, buy vegetables, call home…" required autofocus>
+    <div class="form-row">
+      <label>Category
+        <select name="category">
+          <% Object.entries(categories).forEach(([key, c]) => { %>
+            <option value="<%= key %>"><%= c.icon %> <%= c.label %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>Priority
+        <select name="priority">
+          <option value="high">🔴 High</option>
+          <option value="medium" selected>🟡 Medium</option>
+          <option value="low">🟢 Low</option>
+        </select>
+      </label>
+      <label>Due date <input type="date" name="due" value="<%= today %>"></label>
+    </div>
+    <input type="text" name="notes" placeholder="Note (optional) — e.g. where, with whom, link…">
+    <button type="submit">Add to my day →</button>
+  </form>
+
+  <form class="filters" method="get" action="/todo">
+    <select name="filter" onchange="this.form.submit()">
+      <option value="all" <%= filter==='all'?'selected':'' %>>All tasks</option>
+      <option value="today" <%= filter==='today'?'selected':'' %>>Due today</option>
+      <option value="pending" <%= filter==='pending'?'selected':'' %>>Pending</option>
+      <option value="overdue" <%= filter==='overdue'?'selected':'' %>>Overdue</option>
+      <option value="done" <%= filter==='done'?'selected':'' %>>Done</option>
+    </select>
+    <select name="category" onchange="this.form.submit()">
+      <option value="all">All categories</option>
+      <% Object.entries(categories).forEach(([key, c]) => { %>
+        <option value="<%= key %>" <%= category===key?'selected':'' %>><%= c.icon %> <%= c.label %></option>
+      <% }) %>
+    </select>
+    <input type="search" name="q" value="<%= q %>" placeholder="Search tasks…">
+    <button type="submit">Filter</button>
+    <a class="clear" href="/todo">Clear</a>
+  </form>
+
+  <ul class="tasks">
+    <% if (!todolist.length) { %>
+      <li class="empty">🎉 Nothing here — add your first task above and make today count!</li>
+    <% } %>
+    <% todolist.forEach(function(todo) { const c = categories[todo.category] || categories.personal; %>
+    <li class="task <%= todo.done ? 'is-done' : '' %> <%= isOverdue(todo) ? 'is-overdue' : '' %>">
+      <a class="check" href="/todo/toggle/<%= todo.id %>" title="Mark done / undone"><%= todo.done ? '✅' : '⬜' %></a>
+      <div class="task-body">
+        <span class="task-title"><%- todo.title %></span>
+        <% if (todo.notes) { %><span class="task-notes"><%- todo.notes %></span><% } %>
+        <span class="chips">
+          <span class="chip" style="--c:<%= c.color %>"><%= c.icon %> <%= c.label %></span>
+          <span class="chip pri-<%= todo.priority %>"><%= todo.priority === 'high' ? '🔴' : todo.priority === 'medium' ? '🟡' : '🟢' %> <%= todo.priority %></span>
+          <% if (todo.due) { %><span class="chip">📅 <%= todo.due %><%= isOverdue(todo) ? ' — overdue!' : '' %></span><% } %>
+        </span>
+      </div>
+      <a class="icon-btn" href="/todo/<%= todo.id %>" title="Edit">✎</a>
+      <a class="icon-btn danger" href="/todo/delete/<%= todo.id %>" title="Delete" onclick="return confirm('Delete this task?')">✘</a>
+    </li>
+    <% }) %>
+  </ul>
+
+  <section class="ideas">
+    <h2>💡 Daily-life starter ideas</h2>
+    <p>Tap a category above and add one of these — or make it your own:</p>
+    <ul>
+      <li><strong>💼 Work:</strong> check job mail, update resume, finish 1 project task</li>
+      <li><strong>📚 Learning:</strong> 30 min AWS / Docker / Kubernetes practice</li>
+      <li><strong>💪 Health:</strong> walk 30 min, drink water, sleep on time</li>
+      <li><strong>🏠 Home:</strong> clean one room, pay a bill, fix one small thing</li>
+      <li><strong>🛒 Shopping:</strong> groceries, medicines, monthly essentials</li>
+      <li><strong>💰 Money:</strong> track spending, save ₹500, check bank balance</li>
+    </ul>
+  </section>
+</main>
+<footer>LifeFlow • Node.js + Express • Hosted on AWS ECS / ECR • <a href="/health">Health check</a> • <a href="/api/tasks">API</a></footer>
+</body>
+</html>

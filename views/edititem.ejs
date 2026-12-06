@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit task — LifeFlow</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="hero"><div><h1>✎ Edit task</h1><p>Change it, then save — your day updates instantly.</p></div></header>
+<main>
+  <form class="add-form" action="/todo/edit/<%= todoIdx %>?_method=PUT" method="post">
+    <label>Task <input type="text" name="editTodo" value="<%- todo.title %>" required autofocus></label>
+    <div class="form-row">
+      <label>Category
+        <select name="category">
+          <% Object.entries(categories).forEach(([key, c]) => { %>
+            <option value="<%= key %>" <%= todo.category===key?'selected':'' %>><%= c.icon %> <%= c.label %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>Priority
+        <select name="priority">
+          <option value="high" <%= todo.priority==='high'?'selected':'' %>>🔴 High</option>
+          <option value="medium" <%= todo.priority==='medium'?'selected':'' %>>🟡 Medium</option>
+          <option value="low" <%= todo.priority==='low'?'selected':'' %>>🟢 Low</option>
+        </select>
+      </label>
+      <label>Due date <input type="date" name="due" value="<%= todo.due || '' %>"></label>
+    </div>
+    <label>Note <input type="text" name="notes" value="<%- todo.notes || '' %>" placeholder="Note (optional)"></label>
+    <button type="submit">Save changes →</button>
+    <a class="clear" href="/todo">← Back to my day</a>
+  </form>
+</main>
+</body>
+</html>
